@@ -1,45 +1,26 @@
-import React, { useCallback, useEffect } from "react";
+import { Route, Routes, useNavigate } from "react-router";
 import "./App.css";
-import Header from "./Components/Header/Header";
-import { RootState, useDispatch, useSelector } from "./redux/store";
-import { fetchGitRepos } from "./redux/asyncThunks/gitRepoThunk";
-import RepoList from "./Components/RepoList/RepoList";
-import convertRepoPayload from "./utils/convertRepoPayload";
-import Loading from "./Components/Loader/Loading";
-import { getNextPage } from "./redux/slices/gitRepoSlice";
-import Error from "./Components/Error/Error";
-import useLazyLoading from "./hooks/useLazyLoading";
+import Trending from "./pages/Trending";
+import Settings from "./pages/Settings";
+import BottomNav from "./Components/BottomNav/BottomNav";
+import navButtons from "./const/NavButtons";
+import { useEffect } from "react";
 
 function App() {
-  const dispatch = useDispatch();
-  const { errors, isLoading, items, page } = useSelector(
-    (state: RootState) => state.gitRepo
-  );
-
-  const fetchRepos = useCallback(
-    (page: number) => {
-      dispatch(fetchGitRepos({ page }));
-    },
-    [dispatch]
-  );
-
-  useLazyLoading(() => {
-    if (!isLoading) {
-      dispatch(getNextPage())
-    }
-  }, isLoading)
+  const navigate = useNavigate();
 
   useEffect(() => {
-    fetchRepos(page);
-  }, [page, fetchRepos]);
-
+    navigate("/trending");
+  }, [])
+  
   return (
-    <div>
-      {errors && <Error message={errors} />}
-      <Loading isLoading = {isLoading} />
-      <Header name="Trending Repos" />
-      <RepoList repoList={convertRepoPayload(items)} />
-    </div>
+    <>
+      <Routes>
+        <Route index path="/trending" element={<Trending />} />
+        <Route path="/settings" element={<Settings />} />
+      </Routes>
+      <BottomNav navButtons={navButtons} />
+    </>
   );
 }
 

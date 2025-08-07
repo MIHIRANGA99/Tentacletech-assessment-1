@@ -1,4 +1,4 @@
-import React from "react";
+import { StarIcon } from '@heroicons/react/24/solid'
 import formatNumber from "../../utils/formatNumber";
 
 type Props = {
@@ -17,13 +17,20 @@ const RepoItem = (props: Props) => {
       <div className="w-full flex justify-between py-3">
         <div className="flex justify-center items-center">
           <img
-            src={props.avatarUrl || ''}
+            src={props.avatarUrl || ""}
             className="h-10 w-10"
             alt="profile picture"
           />
           <label className="px-3">{props.username}</label>
         </div>
-        {props.noOfStars && <label className="justify-center items-center flex"><span className="px-1">⭐</span>{formatNumber(props.noOfStars)}</label>}
+        {props.noOfStars && (
+          <label className="justify-center items-center flex">
+            <span className="px-1">
+              <StarIcon className="h-5 w-5 text-yellow-500" />
+            </span>
+            {formatNumber(props.noOfStars)}
+          </label>
+        )}
       </div>
     </div>
   );
